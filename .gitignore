@@ -1,0 +1,28 @@
+
+# Environnements virtuels Python
+.venv*
+venv/
+
+# Fichiers temporaires Python
+__pycache__/
+*.pyc
+
+# Configuration PyCharm
+.idea/
+
+# Variables d'environnement et informations sensibles
+.env
+.env.*
+credentials.json
+.dvc/config.local
+
+# Fichiers locaux MLflow
+mlflow.db
+mlruns/
+mlartifacts/
+
+# Modèles générés
+models/
+
+# Rapports générés
+reports/
