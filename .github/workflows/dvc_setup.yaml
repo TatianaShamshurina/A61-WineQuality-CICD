@@ -42,3 +42,11 @@ jobs:
             git commit -m "Initialisation de la configuration DVC"
             git push origin main
           fi
+
+      - name: Installation des bibliothèques de traitement
+        run: pip install pandas==3.0.6 numpy==2.5.5 scikit-learn==1.9.1
+
+      - name: Acquisition et préparation des données
+        run: |
+          python src/prepare_data.py
+          ls -lh data/
