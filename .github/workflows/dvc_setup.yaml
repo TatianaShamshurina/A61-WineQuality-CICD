@@ -50,3 +50,9 @@ jobs:
         run: |
           python src/prepare_data.py
           ls -lh data/
+
+      - name: Versionnement des données avec DVC
+        run: |
+          dvc add data
+          dvc status
+          cat data.dvc
