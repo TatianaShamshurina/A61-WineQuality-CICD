@@ -1,0 +1,27 @@
+
+name: Configuration DVC
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  setup-dvc:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Récupération du code source
+        uses: actions/checkout@v4
+
+      - name: Configuration de Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+
+      - name: Installation de DVC et Google Drive
+        run: pip install dvc==3.67.1 dvc-gdrive==3.0.1
+
+      - name: Vérification de DVC
+        run: dvc --version
