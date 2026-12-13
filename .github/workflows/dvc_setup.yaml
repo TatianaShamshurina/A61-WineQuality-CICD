@@ -25,3 +25,8 @@ jobs:
 
       - name: Vérification de DVC
         run: dvc --version
+
+      - name: Initialisation de DVC
+        run: |
+          dvc init
+          dvc status
