@@ -1,0 +1,12 @@
+# Exclusion de tous les fichiers par défaut
+**
+
+# Fichiers nécessaires à la construction
+!Dockerfile
+!requirements.txt
+
+# Application Flask
+!src/app.py
+
+# Modèle entraîné
+!models/elasticnet_model.joblib

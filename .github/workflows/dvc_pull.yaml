@@ -75,3 +75,8 @@ jobs:
             models/
           retention-days: 90
           if-no-files-found: error
+
+      - name: Construction de l'image Docker Dev
+        run: |
+          docker build -t a61-winequality:dev .
+          docker images a61-winequality
