@@ -55,6 +55,15 @@ jobs:
         run: |
           python src/train_model.py
 
+      - name: Installation de Flask
+        run: |
+          pip install Flask==3.1.3
+          pip check
+
+      - name: Tests automatiques de l'application Flask
+        run: |
+          python src/test_app.py
+
       - name: Sauvegarde des résultats MLflow
         uses: actions/upload-artifact@v7
         with:
