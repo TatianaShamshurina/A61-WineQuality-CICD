@@ -43,3 +43,26 @@ jobs:
           test -s data/training.csv
           test -s data/production.csv
           dvc status
+
+      - name: Installation des bibliothèques MLflow
+        run: |
+          pip install mlflow==3.18.0 pandas==3.0.6 numpy==2.5.5 scikit-learn==1.9.1
+          pip check
+
+      - name: Entraînement automatique du modèle
+        env:
+          MLFLOW_TRACKING_URI: sqlite:///mlflow.db
+        run: |
+          python src/train_model.py
+
+      - name: Sauvegarde des résultats MLflow
+        uses: actions/upload-artifact@v7
+        with:
+          name: resultats-mlflow-${{ github.run_number }}
+          path: |
+            mlflow.db
+            mlruns/
+            mlartifacts/
+            models/
+          retention-days: 90
+          if-no-files-found: error
