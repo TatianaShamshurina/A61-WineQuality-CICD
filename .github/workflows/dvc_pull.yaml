@@ -167,3 +167,21 @@ jobs:
           path: a61-winequality-dev.tar.gz
           retention-days: 90
           if-no-files-found: error
+
+
+      - name: Installation d'Evidently
+        run: |
+          pip install evidently==0.7.23 pandas==3.0.6
+          pip check
+
+      - name: Monitoring des données avec Evidently
+        run: |
+          python src/monitoring.py
+
+      - name: Sauvegarde du rapport Evidently
+        uses: actions/upload-artifact@v7
+        with:
+          name: rapport-evidently-${{ github.run_number }}
+          path: reports/data_drift_report.html
+          retention-days: 90
+          if-no-files-found: error

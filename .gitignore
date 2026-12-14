@@ -27,3 +27,6 @@ models/
 # Rapports générés
 reports/
 /data
+
+# Images Docker exportées pour le déploiement
+/deployment/
