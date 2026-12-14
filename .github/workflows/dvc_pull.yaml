@@ -154,3 +154,16 @@ jobs:
         run: |
           docker logs a61-winequality-dev || true
           docker rm -f a61-winequality-dev || true
+
+      - name: Exportation de l'image Docker Dev
+        run: |
+          docker save a61-winequality:dev | gzip > a61-winequality-dev.tar.gz
+          ls -lh a61-winequality-dev.tar.gz
+
+      - name: Sauvegarde de l'image Docker Dev
+        uses: actions/upload-artifact@v7
+        with:
+          name: image-docker-dev-${{ github.run_number }}
+          path: a61-winequality-dev.tar.gz
+          retention-days: 90
+          if-no-files-found: error
