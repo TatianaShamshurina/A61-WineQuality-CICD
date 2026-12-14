@@ -86,7 +86,27 @@ jobs:
           docker run -d --name a61-winequality-dev -p 127.0.0.1:5001:5000 a61-winequality:dev
 
           # Attente du démarrage de l'application
-          curl --fail --retry 15 --retry-delay 2 --retry-connrefused http://127.0.0.1:5001/health
+          ready=0
+
+          for i in $(seq 1 30); do
+              echo "Tentative de connexion : $i/30"
+
+              if curl --fail --silent --max-time 5 http://127.0.0.1:5001/health; then
+                  ready=1
+                  echo ""
+                  echo "Application Flask disponible"
+                  break
+              fi
+
+              sleep 2
+          done
+
+          if [ "$ready" -ne 1 ]; then
+              echo "Erreur : application Flask indisponible"
+              docker ps -a
+              docker logs a61-winequality-dev
+              exit 1
+          fi
 
           # Vérification de la prédiction
           python - <<'PY'
