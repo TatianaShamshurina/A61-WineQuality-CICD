@@ -1,4 +1,5 @@
 from pathlib import Path
+import argparse
 
 import pandas as pd
 
@@ -10,21 +11,46 @@ from evidently.presets import DataDriftPreset
 base_dir = Path(__file__).resolve().parent.parent
 data_dir = base_dir / "data"
 reports_dir = base_dir / "reports"
+production_dir = base_dir / "production_logs"
 
-# Création du répertoire des rapports
 reports_dir.mkdir(parents=True, exist_ok=True)
 
-# Chargement des données de référence
+# Sélection du mode de monitoring
+parser = argparse.ArgumentParser(
+    description="Monitoring des données avec Evidently"
+)
+
+parser.add_argument(
+    "--mode",
+    choices=["simulation", "live"],
+    default="simulation"
+)
+
+args = parser.parse_args()
+
+# Sélection des données de production
+if args.mode == "live":
+    current_file = production_dir / "production_live.csv"
+    report_path = reports_dir / "data_drift_live_report.html"
+else:
+    current_file = data_dir / "production.csv"
+    report_path = reports_dir / "data_drift_report.html"
+
+# Vérification de la disponibilité des données
+if not current_file.exists():
+    raise FileNotFoundError(
+        f"Fichier introuvable : {current_file}"
+    )
+
+# Chargement des données
 df_reference_data = pd.read_csv(
     data_dir / "training.csv"
 )
 
-# Chargement des données de production simulées
-df_current_data = pd.read_csv(
-    data_dir / "production.csv"
-)
+df_current_data = pd.read_csv(current_file)
 
-# Affichage des informations sur les données
+# Affichage des informations
+print("Mode de monitoring :", args.mode)
 print("Donnees de reference :", df_reference_data.shape)
 print("Donnees de production :", df_current_data.shape)
 
@@ -40,8 +66,6 @@ result = report.run(
 )
 
 # Sauvegarde du rapport HTML
-report_path = reports_dir / "data_drift_report.html"
-
 result.save_html(str(report_path))
 
 print("Rapport Evidently genere avec succes")
