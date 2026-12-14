@@ -21,7 +21,10 @@ jobs:
           python-version: '3.12'
 
       - name: Installation de DVC et Google Drive
-        run: pip install dvc==3.67.1 dvc-gdrive==3.0.1
+        run: |
+          pip install dvc==3.67.1 dvc-gdrive==3.0.1 PyDrive2==1.21.2 cryptography==43.0.3 pyOpenSSL==24.2.1
+          pip check
+          python -c "import OpenSSL; import cryptography; import pydrive2; print('Imports OK')"
 
       - name: Vérification de DVC
         run: dvc --version
