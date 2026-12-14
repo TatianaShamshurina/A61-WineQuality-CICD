@@ -30,3 +30,6 @@ reports/
 
 # Images Docker exportées pour le déploiement
 /deployment/
+
+# Données collectées en production
+/production_logs/

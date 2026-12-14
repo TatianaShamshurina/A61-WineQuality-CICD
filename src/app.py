@@ -3,6 +3,7 @@ from pathlib import Path
 import joblib
 import numpy as np
 import pandas as pd
+import os
 
 from flask import Flask, request, jsonify
 
@@ -86,6 +87,21 @@ def predict():
 
     # Prédiction avec le modèle ElasticNet
     prediction = model.predict(input_data)[0]
+
+    # Collecte des données reçues en production
+    if os.getenv("ENABLE_PRODUCTION_LOGGING") == "1":
+
+        production_dir = base_dir / "production_logs"
+        production_dir.mkdir(parents=True, exist_ok=True)
+
+        production_file = production_dir / "production_live.csv"
+
+        input_data.to_csv(
+            production_file,
+            mode="a",
+            header=not production_file.exists(),
+            index=False
+        )
 
     # Retour du résultat au format JSON
     return jsonify({
