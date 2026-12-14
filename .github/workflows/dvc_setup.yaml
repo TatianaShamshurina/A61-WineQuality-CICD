@@ -71,3 +71,13 @@ jobs:
           dvc remote modify --local gdrive gdrive_client_id "$GDRIVE_CLIENT_ID"
           dvc remote modify --local gdrive gdrive_client_secret "$GDRIVE_CLIENT_SECRET"
           dvc push -r gdrive
+
+      - name: Enregistrement de la version des données
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add data.dvc .gitignore
+          if ! git diff --cached --quiet; then
+            git commit -m "Versionnement des donnees Wine Quality"
+            git push origin main
+          fi
