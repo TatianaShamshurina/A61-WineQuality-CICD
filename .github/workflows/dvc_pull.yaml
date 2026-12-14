@@ -1,0 +1,45 @@
+name: Recuperation des donnees DVC
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  pull-data:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Récupération du code source
+        uses: actions/checkout@v4
+
+      - name: Configuration de Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+
+      - name: Installation de DVC et Google Drive
+        run: |
+          pip install dvc==3.67.1 dvc-gdrive==3.0.1 PyDrive2==1.21.2 cryptography==43.0.3 pyOpenSSL==24.2.1
+          pip check
+
+      - name: Récupération des données depuis Google Drive
+        env:
+          GDRIVE_FOLDER_ID: ${{ secrets.GDRIVE_FOLDER_ID }}
+          GDRIVE_CLIENT_ID: ${{ secrets.GDRIVE_CLIENT_ID }}
+          GDRIVE_CLIENT_SECRET: ${{ secrets.GDRIVE_CLIENT_SECRET }}
+          GDRIVE_CREDENTIALS_DATA: ${{ secrets.GDRIVE_CREDENTIALS_DATA }}
+        run: |
+          dvc remote add --local -d -f gdrive "gdrive://$GDRIVE_FOLDER_ID"
+          dvc remote modify --local gdrive gdrive_client_id "$GDRIVE_CLIENT_ID"
+          dvc remote modify --local gdrive gdrive_client_secret "$GDRIVE_CLIENT_SECRET"
+          dvc pull -r gdrive
+
+      - name: Vérification des données récupérées
+        run: |
+          ls -lh data/
+          test -s data/winequality-red.csv
+          test -s data/training.csv
+          test -s data/production.csv
+          dvc status
